@@ -1,99 +1,62 @@
-# 😊 Emotion Recognition System
+# Emotion Recognition System
 
-The **Emotion Recognition System** is a computer vision project that detects human faces and classifies emotions in real-time using deep learning. It combines facial recognition and emotion detection to interpret expressions such as happiness, sadness, anger, surprise, and more — making it suitable for applications in mental health, customer analysis, and smart systems.
+Emotion Recognition System is a computer vision project for detecting human faces and classifying emotions in real time. It uses deep learning to recognize expressions such as happiness, sadness, anger, surprise, and neutral from images or a live webcam feed.
 
----
+## Tech Stack
 
-## 🚀 Key Features
+* Python
+* TensorFlow
+* Keras
+* OpenCV
+* NumPy
+* Matplotlib
+* FER2013
 
-- **👤 Facial Recognition:** Identifies individuals in live video feeds or images using pre-trained models such as OpenCV or deep learning frameworks (TensorFlow / Keras).  
-- **😄 Emotion Detection:** Classifies emotions (e.g., happy, sad, angry, neutral) using models trained on datasets like **FER2013**.  
-- **⚡ Real-Time Processing:** Processes video frames efficiently for instant recognition and emotion classification.  
-- **🖥️ Interactive Interface:** Displays detected faces alongside their predicted emotions, with the potential to log results for further analysis.  
+## Run Locally
 
----
+Download the FER2013 dataset from Kaggle and place it in the project directory with the following structure:
 
-## 🧠 Why It’s Impressive
-
-- **Technical Depth:** Demonstrates expertise in computer vision, real-time data processing, and deep learning.  
-- **Practical Relevance:** Can be adapted for use in **security systems**, **customer sentiment tracking**, or **mental health monitoring**.  
-- **Cross-Disciplinary Application:** Integrates **AI, software engineering, and data science** to solve real-world challenges.  
-
----
-
-## 🧩 Tech Stack
-
-- **Language:** Python  
-- **Frameworks & Libraries:** TensorFlow, Keras, OpenCV, NumPy, Matplotlib  
-- **Dataset:** FER2013 *(not included due to size — see instructions below)*  
-- **Model Format:** `.h5` (trained model) and `.json` (label map)
-
----
-
-## ⚙️ How to Run the Project
-
-### 1️⃣ Prepare Dataset
-
-Download the **FER2013 dataset** from [Kaggle](https://www.kaggle.com/datasets/msambare/fer2013) or another source.  
-Organize it as follows:
-
-```
-Emotion rec/
-├── fer2013/
-│ ├── train/
-│ │ ├── happy/
-│ │ ├── sad/
-│ │ ├── angry/
-│ │ └── ...
-│ └── test/
-│ ├── happy/
-│ ├── sad/
-│ ├── angry/
-│ └── ...
+```text
+fer2013/
+├── train/
+│   ├── happy/
+│   ├── sad/
+│   ├── angry/
+│   └── ...
+└── test/
+    ├── happy/
+    ├── sad/
+    ├── angry/
+    └── ...
 ```
 
-> ⚠️ Note: The FER2013 dataset is **not included in this repository** due to size limits.  
 
----
-
-### 2️⃣ Set Up Environment
+Create a virtual environment and install the dependencies:
 
 ```bash
-# Create a virtual environment
 python3 -m venv venv
-source venv/bin/activate          # macOS / Linux
-venv\Scripts\activate             # Windows
-
-# Install dependencies
+source venv/bin/activate
 pip install -r requirements.txt
-
 ```
 
-### 3️⃣ Train the Model
+On Windows, activate the virtual environment with:
+
+```bash
+venv\Scripts\activate
+```
+
+Train the emotion recognition model:
+
 ```bash
 python train_model.py
-
 ```
 
-This will generate two files in your project directory:
+Training may take a couple of hours depending on your hardware and training configuration. Using a compatible GPU can significantly reduce the training time.
 
-emotion_model.h5 — the trained emotion detection model
-
-labels.json — the mapping of class labels
-
-You can tweak training settings such as batch size and epochs in train_model.py.
-
-💡 Training can be slow on CPU — GPU acceleration with TensorFlow is recommended.
-
-### 4️⃣ Run Real-Time Detection
+Once training is complete, run the real-time emotion detector:
 
 ```bash
-
 python detect_emotion.py
-
 ```
 
-
-A webcam window will open showing live detections.
-Press q to quit the program.
-
+A webcam window will open and display the detected faces and predicted emotions in real time. Press `q` to close the program.
