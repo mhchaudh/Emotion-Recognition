@@ -7,32 +7,30 @@
   <a href="#training">Training</a>
 </p>
 
-**Emotion Recognition** is a Python project for training and running a facial expression classifier. It includes a convolutional neural network trained on FER2013, a saved checkpoint and a webcam application that labels multiple faces in real time.
+<p align="center">
+  <code>Python</code> <code>TensorFlow</code> <code>Keras</code> <code>OpenCV</code> <code>NumPy</code> <code>FER2013</code>
+</p>
 
-The predictions describe visible expressions. They cannot establish how someone feels.
+**Emotion Recognition** is a facial expression classifier I trained on FER2013. The webcam app detects faces with OpenCV and runs a convolutional neural network on each face. The repository includes the training script and a saved model.
 
-## Model
+> **Interpreting a label** &nbsp; The model classifies visible expressions. It cannot establish how someone feels.
+
+## <img src="readme-assets/section-01.svg" width="42" alt="" align="absmiddle">Model
 
 | Component | Implementation |
 | --- | --- |
-| Input | 64 × 64 grayscale face crops, with pixel values scaled to the range 0–1 during training |
-| Classifier | TensorFlow and Keras CNN with five convolutional layers, three pooling stages and a seven-class softmax output |
-| Face detection | OpenCV's frontal-face Haar cascade |
-| Tracking | Nearest face centre within 80 pixels, with inactive tracks removed after 1.5 seconds |
-| Display | The label with the highest average probability across the last eight predictions for each face |
+| **Input** | 64 × 64 grayscale face crops, with pixel values scaled to the range 0–1 during training |
+| **Classifier** | TensorFlow and Keras CNN with five convolutional layers, three pooling stages and a seven-class softmax output |
+| **Face detection** | OpenCV's frontal-face Haar cascade |
+| **Tracking** | Nearest face centre within 80 pixels, with inactive tracks removed after 1.5 seconds |
+| **Display** | The label with the highest average probability over up to eight recent predictions per face |
 
 The [label map](labels.json) uses `angry`, `disgust`, `fear`, `happy`, `neutral`, `sad` and `surprise`.
 
-<details>
-<summary><strong>Illustrated output</strong> · Webcam overlay and tracking limits</summary>
+**Tracking limits**<br>
+Averaging predictions reduces flicker but can delay a label change. The [detector](detect_emotion.py) matches faces by position, so two people can swap labels when they cross paths.
 
-![Illustration of a webcam frame with a face rectangle and the predicted expression happy](readme-assets/webcam.webp)
-
-[The detector](detect_emotion.py) averages probabilities separately for each track. This reduces flicker but can delay a label change. Matching by position can mix up tracks when faces cross.
-
-</details>
-
-## Setup
+## <img src="readme-assets/section-02.svg" width="42" alt="" align="absmiddle">Setup
 
 Use a Python version supported by TensorFlow, a desktop session and a webcam. The bundled [model](emotion_model.h5) and [class labels](labels.json) are sufficient for inference.
 
@@ -45,9 +43,10 @@ python detect_emotion.py
 
 On Windows, activate with `.venv\Scripts\activate.bat` in Command Prompt. The detector opens camera index `0`. Allow camera access and press <kbd>q</kbd> in the video window to quit.
 
-**Manual check.** A detected face should have a box and one of the seven labels. Moving out of frame should remove the overlay.
+**Quick check**<br>
+Each detected face should have a box and one of the seven labels. Moving out of frame should remove the overlay.
 
-## Training
+## <img src="readme-assets/section-03.svg" width="42" alt="" align="absmiddle">Training
 
 Download [FER2013](https://www.kaggle.com/datasets/msambare/fer2013) and place `fer2013/train/` and `fer2013/test/` next to [`train_model.py`](train_model.py). Both splits need one subdirectory per label, such as `fer2013/train/happy/`.
 
@@ -58,6 +57,8 @@ python -m pip install pillow scipy
 python train_model.py
 ```
 
-Training uses batches of 64 for up to 40 epochs, with image augmentation, class weighting and early stopping. The checkpoint tracks the best validation accuracy. Since the script uses `test/` for validation, a separate holdout is needed for an independent accuracy estimate.
+### Training and evaluation
+
+The script uses batches of 64 for up to 40 epochs, with image augmentation, class weighting and early stopping. The checkpoint tracks the best validation accuracy. Since the script uses `test/` for validation, a separate holdout is needed for an independent accuracy estimate.
 
 [MIT license](LICENSE)
