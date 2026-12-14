@@ -1,62 +1,42 @@
-# Emotion Recognition System
+# Emotion Recognition
 
-Emotion Recognition System is a computer vision project for detecting human faces and classifying emotions in real time. It uses deep learning to recognize expressions such as happiness, sadness, anger, surprise, and neutral from images or a live webcam feed.
+A webcam-based facial expression classifier built with OpenCV and TensorFlow.
 
-## Tech Stack
+<img src="https://raw.githubusercontent.com/mhchaudh/Portfolio-2/main/public/emotion.png" alt="Facial expression recognition project preview" width="100%">
 
-* Python
-* TensorFlow
-* Keras
-* OpenCV
-* NumPy
-* Matplotlib
-* FER2013
+## Model
 
-## Run Locally
+A convolutional neural network trained on FER2013 predicts seven expression labels: angry, disgust, fear, happy, neutral, sad and surprise.
 
-Download the FER2013 dataset from Kaggle and place it in the project directory with the following structure:
+The detector uses a Haar cascade to locate faces, normalizes each face crop and averages the most recent eight probability vectors per tracked face to reduce flicker.
 
-```text
-fer2013/
-├── train/
-│   ├── happy/
-│   ├── sad/
-│   ├── angry/
-│   └── ...
-└── test/
-    ├── happy/
-    ├── sad/
-    ├── angry/
-    └── ...
-```
+- 64 × 64 grayscale training images
+- Three convolutional blocks with 64, 128 and 256 filters
+- Batch normalization, dropout, augmentation and class weighting
 
+## Run
 
-Create a virtual environment and install the dependencies:
+The repository includes the trained model and class labels. A webcam is required.
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+python detect_emotion.py
 ```
 
-On Windows, activate the virtual environment with:
+On Windows use `venv\Scripts\activate`. Press `q` to exit the webcam window.
 
-```bash
-venv\Scripts\activate
-```
+## Train your own model
 
-Train the emotion recognition model:
+Download the FER2013 dataset from Kaggle and place the class folders in `fer2013/train/` and `fer2013/test/`.
 
 ```bash
 python train_model.py
 ```
 
-Training may take a couple of hours depending on your hardware and training configuration. Using a compatible GPU can significantly reduce the training time.
+Training writes the model weights and label map to the repository directory. Training time depends on hardware.
 
-Once training is complete, run the real-time emotion detector:
+[Training script](train_model.py) · [Detector](detect_emotion.py) · [License](LICENSE)
 
-```bash
-python detect_emotion.py
-```
-
-A webcam window will open and display the detected faces and predicted emotions in real time. Press `q` to close the program.
+Predictions describe visible expressions, not a person's internal emotional state.
